@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LegalMind 中文展示版</title>
+  <style>
+    :root {
+      --ink: #172126;
+      --graphite: #314149;
+      --fog: #eef2f1;
+      --pearl: #f8faf7;
+      --pine: #143d35;
+      --brass: #a8762b;
+      --teal: #2d7b74;
+      --burgundy: #7f3045;
+      --line: rgba(23, 33, 38, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, rgba(238, 242, 241, 0.9), #f8faf7 34%);
+      color: var(--ink);
+    }
+    a, button { color: inherit; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; font-weight: 700; }
+    .logo {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      background: var(--pine);
+      color: white;
+      font-size: 14px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(86px, 1fr));
+      gap: 8px;
+      font-size: 12px;
+    }
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      padding: 9px 10px;
+      cursor: pointer;
+      font-weight: 650;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .step.active { background: var(--pine); color: white; border-color: var(--pine); }
+    main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 56px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .eyebrow {
+      color: var(--brass);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.08; margin: 14px 0 18px; letter-spacing: 0; }
+    h2 { margin: 0; font-size: 24px; }
+    h3 { margin: 0 0 8px; }
+    p { color: var(--graphite); line-height: 1.75; }
+    .grid { display: grid; gap: 24px; }
+    .two { grid-template-columns: 1.15fr 0.85fr; align-items: center; }
+    .split { grid-template-columns: 1fr 0.42fr; align-items: start; }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 18px 60px rgba(23, 33, 38, 0.08);
+      padding: 22px;
+    }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--pearl);
+      padding: 16px;
+    }
+    .metric span { display: block; color: var(--graphite); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+    .metric strong { display: block; margin-top: 8px; font-size: 24px; color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 4px;
+      border: 0;
+      padding: 0 18px;
+      background: var(--pine);
+      color: white;
+      font-weight: 750;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.secondary { background: white; color: var(--ink); border: 1px solid var(--line); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .features { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 34px; }
+    .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    label span { display: block; color: var(--graphite); font-size: 14px; font-weight: 650; margin-bottom: 8px; }
+    input {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--pearl);
+      padding: 0 12px;
+      color: var(--ink);
+      font-weight: 650;
+    }
+    .doc {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--line);
+      background: var(--pearl);
+      border-radius: 4px;
+      padding: 13px;
+      font-weight: 650;
+      margin-top: 10px;
+    }
+    .pill { background: white; color: var(--teal); border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: 800; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .status.done { background: rgba(45, 123, 116, 0.12); color: var(--teal); }
+    .status.partial { background: rgba(168, 118, 43, 0.14); color: var(--brass); }
+    .status.pending { background: rgba(127, 48, 69, 0.12); color: var(--burgundy); }
+    .diligence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .diligence-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--pearl);
+      padding: 16px;
+    }
+    .diligence-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .diligence-head h3 { margin: 0; font-size: 17px; }
+    .diligence-item p { margin: 10px 0 0; font-size: 14px; }
+    .note {
+      margin-top: 24px;
+      border-left: 3px solid var(--brass);
+      background: rgba(168, 118, 43, 0.08);
+      border-radius: 4px;
+      padding: 14px 16px;
+      color: var(--graphite);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .note strong { color: var(--ink); }
+    .guardrails { margin-top: 18px; padding-left: 18px; color: var(--graphite); line-height: 1.8; font-size: 14px; }
+    .guardrails li { margin: 7px 0; }
+    .summary-card {
+      border: 1px solid rgba(20, 61, 53, 0.16);
+      background: rgba(45, 123, 116, 0.08);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .summary-card h3 { margin: 0 0 10px; color: var(--ink); }
+    .footer {
+      border-top: 1px solid var(--line);
+      background: white;
+      padding: 18px 20px;
+      color: var(--graphite);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .footer-inner { max-width: 1180px; margin: 0 auto; }
+    .bar-track { height: 9px; background: var(--fog); border-radius: 999px; overflow: hidden; }
+    .bar { height: 100%; background: var(--teal); border-radius: 999px; }
+    .score { margin-bottom: 22px; }
+    .score-head { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; }
+    .dark-head { margin: -22px -22px 20px; padding: 22px; background: var(--ink); color: white; border-radius: 8px 8px 0 0; }
+    .dark-head p { color: rgba(255,255,255,.65); margin: 0; }
+    .auction-head, .auction-row {
+      display: grid;
+      grid-template-columns: .4fr 1fr .6fr .7fr;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .auction-head { color: var(--graphite); font-size: 12px; text-transform: uppercase; font-weight: 800; }
+    .water-row { margin-bottom: 18px; }
+    .water-head { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; }
+    .water-track { height: 32px; background: var(--fog); border-radius: 4px; overflow: hidden; }
+    .water-fill { height: 100%; border-radius: 4px; }
+    @media (max-width: 900px) {
+      .nav-inner, .two, .split { display: block; }
+      .steps { grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
+      .features, .field-grid, .metric-grid, .diligence-grid { grid-template-columns: 1fr; }
+      .card { margin-top: 18px; }
+      .auction-head, .auction-row { grid-template-columns: .35fr 1fr .55fr; }
+      .auction-head span:nth-child(4), .auction-row span:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">LM</div>
+        <div>LegalMind<br><small style="color: var(--graphite); font-weight: 500;">訴訟金融私募交易室</small></div>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page active" data-page="問題">
+      <div class="grid two">
+        <div>
+          <div class="eyebrow">法律請求權的私募資本市場</div>
+          <h1>把具融資價值的訴訟，轉成可審核、可競標、可投資的法律資產。</h1>
+          <p>LegalMind 協助原告與律師從案件送件走到資金承諾：結構化案件 intake、證據鏈與盡調資料標準化、權限式投資人交易室、競爭式融資競標，以及清楚的和解分配瀑布。</p>
+          <div class="actions">
+            <button class="btn" data-go="送件">開始展示案件</button>
+            <button class="btn secondary" data-go="暗池">查看投資人暗池</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">展示案件</div>
+          <h2>台灣半導體供應商 v. 海外侵權方</h2>
+          <div class="metric-grid" style="margin-top: 20px;">
+            <div class="metric"><span>Claim GMV</span><strong>300 萬美元</strong></div>
+            <div class="metric"><span>募資目標</span><strong>15 萬美元</strong></div>
+            <div class="metric"><span>上行情境回收</span><strong>900 萬美元</strong></div>
+            <div class="metric"><span>本展示和解情境</span><strong>300 萬美元</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid features">
+        <div class="card"><h3>案件資訊不透明</h3><p>訴訟案件難以標準化，也難以讓資本市場比較與定價。</p></div>
+        <div class="card"><h3>證據鏈標準化</h3><p>權利基礎、侵權比對、損害假設與執行材料被整理成可審閱資料包。</p></div>
+        <div class="card"><h3>權限式需求端</h3><p>投資人先看匿名化資產，通過權限後才解鎖敏感法律文件。</p></div>
+        <div class="card"><h3>可展示的商業模式</h3><p>競標定價與和解分配瀑布，讓平台收費邏輯一眼看懂。</p></div>
+      </div>
+      <div class="note"><strong>講者提示：</strong>評審正在看到 LegalMind 要解決的核心市場缺口：有價值的訴訟需要資金，而投資人需要可被紀律化審查的法律資產。</div>
+    </section>
+
+    <section class="page" data-page="送件">
+      <div class="eyebrow">原告／律師案件送件</div>
+      <h1>提交案件進行融資審查</h1>
+      <div class="grid split">
+        <div class="card grid field-grid">
+          <label><span>案件類型</span><input readonly value="專利侵權"></label>
+          <label><span>管轄與執行地</span><input readonly value="美國聯邦法院／德拉瓦 SPV"></label>
+          <label><span>Claim GMV</span><input readonly value="3,000,000 美元"></label>
+          <label><span>所需資金</span><input readonly value="150,000 美元"></label>
+          <label><span>上行情境回收</span><input readonly value="9,000,000 美元"></label>
+          <label><span>本展示和解情境</span><input readonly value="3,000,000 美元"></label>
+          <label><span>原告保留比例</span><input readonly value="60%"></label>
+          <label><span>匿名化原告描述</span><input readonly value="台灣半導體供應鏈中型零組件供應商"></label>
+          <label><span>被告描述</span><input readonly value="海外品牌商及其授權通路"></label>
+          <label><span>被告可執行性</span><input readonly value="具海外應收款與可追索資產"></label>
+          <label><span>侵權時間軸</span><input readonly value="2023 Q4 發現；2024 Q2 完成初步比對；2025 Q1 擬提訴"></label>
+          <label><span>資金用途</span><input readonly value="美國訴訟律師費、專家報告、技術拆解與文件調閱"></label>
+          <label><span>已取得證據</span><input readonly value="專利登記、claim chart、產品拆解、通路截圖"></label>
+          <label><span>仍待補文件</span><input readonly value="U.S. counsel memo、完整專家損害額模型"></label>
+        </div>
+        <div class="card">
+          <h2>已上傳文件</h2>
+          <p>展示用盡調資料包</p>
+          <div class="doc">侵權比對表.pdf <span class="pill">就緒</span></div>
+          <div class="doc">供應合約節錄.pdf <span class="pill">就緒</span></div>
+          <div class="doc">初版損害額模型.xlsx <span class="pill">就緒</span></div>
+          <div class="doc">被告資產地圖.xlsx <span class="pill">就緒</span></div>
+          <div class="actions"><button class="btn" data-go="盡調">檢視盡調儀表板</button></div>
+        </div>
+      </div>
+      <div class="note"><strong>講者提示：</strong>評審正在看到原告或律師如何提交案件，並補齊投資人初步篩選所需的商業與法律資訊。</div>
+    </section>
+
+    <section class="page" data-page="盡調">
+      <div class="eyebrow">LegalMind 內部盡調</div>
+      <h1>案件盡調與證據鏈儀表板</h1>
+      <div class="grid split">
+        <div class="card diligence-grid">
+          <div class="diligence-item">
+            <div class="diligence-head"><h3>權利基礎</h3><span class="status done">已完成</span></div>
+            <p>文件：專利登記、權利鏈、授權範圍。</p>
+          </div>
+          <div class="diligence-item">
+            <div class="diligence-head"><h3>侵權比對</h3><span class="status done">已完成</span></div>
+            <p>文件：claim chart、產品拆解、電商與通路截圖。</p>
+          </div>
+          <div class="diligence-item">
+            <div class="diligence-head"><h3>損害額模型</h3><span class="status partial">部分完成</span></div>
+            <p>文件：銷售估算、價格歷史、專家意見書待補。</p>
+          </div>
+          <div class="diligence-item">
+            <div class="diligence-head"><h3>被告可執行性</h3><span class="status partial">初步完成</span></div>
+            <p>文件：經銷商紀錄、海外應收款、資產地圖。</p>
+          </div>
+          <div class="diligence-item">
+            <div class="diligence-head"><h3>程序路徑</h3><span class="status pending">待律師確認</span></div>
+            <p>文件：U.S. counsel memo pending。</p>
+          </div>
+          <div class="diligence-item">
+            <div class="diligence-head"><h3>投資人揭露包</h3><span class="status done">可匿名流通</span></div>
+            <p>文件：teaser ready，完整 memo 置於 NDA 後解鎖。</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="metric"><span>基準經濟假設</span><strong>70%</strong><p>僅用於財務模擬，不代表法律結果預測。</p></div>
+          <div class="metric"><span>建議募資目標</span><strong>150,000 美元</strong></div>
+          <div class="summary-card">
+            <h3>平台邊界</h3>
+            <p>LegalMind does not predict case outcomes or provide legal advice in this demo. The platform standardizes evidence, damages assumptions, and enforceability materials for investor review.</p>
+          </div>
+          <div class="card"><h2>核准匿名流通</h2><p>盡調資料包已達可供投資人初步審閱的完整度，法律備忘錄仍維持權限控管。</p><button class="btn" data-go="暗池">核准進入暗池</button></div>
+        </div>
+      </div>
+      <div class="note"><strong>講者提示：</strong>評審正在看到 LegalMind 如何整理證據、損害假設與執行材料，而不是對案件結果做法律預測。</div>
+    </section>
+
+    <section class="page" data-page="暗池">
+      <div class="eyebrow">權限式投資人暗池</div>
+      <h1>匿名化法律資產卡片</h1>
+      <div class="card">
+        <div class="dark-head"><p>資產編號 LM-APAC-014</p><h2>半導體智慧財產權執行資產</h2></div>
+        <div class="grid split">
+          <div class="metric-grid">
+            <div class="metric"><span>案件分類</span><strong>IP</strong></div>
+            <div class="metric"><span>區域</span><strong>亞太</strong></div>
+            <div class="metric"><span>Claim GMV</span><strong>300 萬美元</strong></div>
+            <div class="metric"><span>募資目標</span><strong>150,000 美元</strong></div>
+            <div class="metric"><span>上行情境回收</span><strong>900 萬美元</strong></div>
+            <div class="metric"><span>基準經濟假設</span><strong>70%</strong><p>僅用於財務模擬。</p></div>
+          </div>
+          <div class="card">
+            <h2>法律備忘錄鎖定</h2>
+            <p>敏感資料與律師工作成果在權限核准前維持遮蔽。</p>
+            <div class="doc">法律備忘錄摘要已遮蔽</div>
+            <div class="doc">專家報告已遮蔽</div>
+            <div class="doc">被告資產地圖已遮蔽</div>
+            <div class="actions"><button class="btn" data-go="競標">對此資產出價</button></div>
+          </div>
+        </div>
+        <div class="summary-card" style="margin-top: 20px;">
+          <h3>合規護欄</h3>
+          <ul class="guardrails">
+            <li>僅限具權限的投資人存取</li>
+            <li>原告與被告身分維持匿名</li>
+            <li>法律備忘錄僅在核准後解鎖</li>
+            <li>本展示不構成公開證券發行</li>
+            <li>KYC/AML 與合格投資人檢查保留於正式產品版本</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><strong>講者提示：</strong>評審正在看到一個私密、權限式的投資人交易室，如何同時保護身分、律師工作成果與合規邊界。</div>
+    </section>
+
+    <section class="page" data-page="競標">
+      <div class="eyebrow">競爭式融資競標</div>
+      <h1>依募資完整度與要求回收比例排序投資人出價</h1>
+      <div class="grid split">
+        <div class="card">
+          <div class="auction-head"><span>排名</span><span>投資人</span><span>比例</span><span>承諾資金</span></div>
+          <div class="auction-row"><span>#1</span><span><strong>Meridian Claims Fund</strong><br><small>完整認購，最快成交</small></span><span>40%</span><span>150,000 美元</span></div>
+          <div class="auction-row"><span>#2</span><span><strong>Asteria Litigation Capital</strong><br><small>完整認購，但要求較高回收比例</small></span><span>45%</span><span>150,000 美元</span></div>
+          <div class="auction-row"><span>#3</span><span><strong>Harbor Special Situations</strong><br><small>經濟條件較低，但僅部分認購</small></span><span>35%</span><span>120,000 美元</span></div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">得標方案</div>
+          <h2>Meridian Claims Fund</h2>
+          <div class="metric-grid" style="margin-top: 18px;">
+            <div class="metric"><span>最終資金承諾</span><strong>150,000 美元</strong></div>
+            <div class="metric"><span>投資人回收比例</span><strong>40%</strong></div>
+            <div class="metric"><span>原告保留經濟利益</span><strong>60%</strong></div>
+            <div class="metric"><span>基準經濟假設</span><strong>70%</strong><p>僅用於財務模擬。</p></div>
+          </div>
+          <div class="actions"><button class="btn" data-go="和解">模擬和解分配</button></div>
+        </div>
+      </div>
+      <div class="note"><strong>講者提示：</strong>評審正在看到競爭式資本形成如何降低原告融資成本，同時獎勵完整且可快速成交的資金承諾。</div>
+    </section>
+
+    <section class="page" data-page="和解">
+      <div class="eyebrow">和解分配瀑布模擬</div>
+      <h1>300 萬美元和解款分配</h1>
+      <div class="grid split">
+        <div class="card">
+          <h2>和解款分配瀑布</h2>
+          <div id="waterfall" style="margin-top: 18px;"></div>
+        </div>
+        <div class="grid">
+          <div class="metric"><span>和解金額</span><strong>3,000,000 美元</strong></div>
+          <div class="metric"><span>扣除成本後剩餘回收</span><strong>2,850,000 美元</strong></div>
+          <div class="metric"><span>投資人回收比例</span><strong>40%</strong></div>
+          <div class="metric"><span>投資人毛利分潤</span><strong>1,140,000 美元</strong></div>
+          <div class="metric"><span>LegalMind 成功費</span><strong>114,000 美元</strong></div>
+          <div class="metric"><span>投資人淨回收</span><strong>1,176,000 美元</strong></div>
+          <div class="metric"><span>平台前端媒合費</span><strong>75,000 美元</strong></div>
+          <div class="metric"><span>平台總收入</span><strong>189,000 美元</strong></div>
+          <div class="summary-card">
+            <h3>費用處理</h3>
+            <p>2.5% matching fee is collected at funding close based on claim GMV and is not part of the settlement waterfall.</p>
+          </div>
+        </div>
+      </div>
+      <div class="note"><strong>講者提示：</strong>評審正在看到結果端經濟模型：先償還法律成本，再分配回收，並把 LegalMind 的平台收入與和解款分配清楚分開。</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      本展示為創業競賽使用的工作流程模擬，不是實際法律融資產品、投資要約、證券發行或法律意見。
+    </div>
+  </footer>
+
+  <script>
+    const pages = ["問題", "送件", "盡調", "暗池", "競標", "和解"];
+    const steps = document.getElementById("steps");
+    const waterfall = [
+      ["法律成本償還", 150000, "var(--teal)"],
+      ["投資人扣除成功費後淨利", 1026000, "var(--pine)"],
+      ["原告回收", 1710000, "var(--brass)"],
+      ["LegalMind 成功費", 114000, "var(--burgundy)"]
+    ];
+    function money(n) {
+      return new Intl.NumberFormat("zh-TW", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n).replace("US$", "");
+    }
+    function renderSteps(active) {
+      steps.innerHTML = pages.map(page => `<button class="step ${page === active ? "active" : ""}" data-go="${page}">${page}</button>`).join("");
+    }
+    function go(page) {
+      document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.dataset.page === page));
+      renderSteps(page);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.body.addEventListener("click", event => {
+      const target = event.target.closest("[data-go]");
+      if (target) go(target.dataset.go);
+    });
+    document.getElementById("waterfall").innerHTML = waterfall.map(([label, value, color]) => `
+      <div class="water-row">
+        <div class="water-head"><span>${label}</span><span>${money(value)} 美元</span></div>
+        <div class="water-track"><div class="water-fill" style="width:${Math.max(value / 3000000 * 100, 3)}%; background:${color};"></div></div>
+      </div>
+    `).join("");
+    renderSteps("問題");
+  </script>
+</body>
+</html>
